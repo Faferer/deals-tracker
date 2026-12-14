@@ -1,0 +1,10 @@
+.env
+.env.tmp
+config.json
+node_modules/
+__pycache__/
+*.pyc
+logs/
+data/
+.venv/
+diag-*.png

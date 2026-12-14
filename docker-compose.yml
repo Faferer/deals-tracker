@@ -1,0 +1,14 @@
+services:
+  deals-api:
+    build: ./api
+    container_name: deals-api
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    env_file:
+      - .env
+    environment:
+      DEALS_DB: /data/deals.db
+      TZ: Asia/Tomsk
+    volumes:
+      - /mnt/backups/deals:/data

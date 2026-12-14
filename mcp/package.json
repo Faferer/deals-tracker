@@ -1,0 +1,16 @@
+{
+  "name": "deals-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for the local Deals price tracker",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

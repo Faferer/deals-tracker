@@ -1,0 +1,10 @@
+{
+    "apiUrl":  "http://192.168.0.52:8096",
+    "apiKey":  "change-me",
+    "cdpUrl":  "http://127.0.0.1:9222",
+    "limit":  10,
+    "delayMinMs":  3000,
+    "delayMaxMs":  8000,
+    "chromeExe":  "",
+    "chromeProfile":  ""
+}
