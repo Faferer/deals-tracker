@@ -86,8 +86,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1
 
 ## Веб-панель
 
-Адрес: **`http://<сервер>:8096/dashboard`**  
-На текущей установке: **`http://192.168.0.52:8096/dashboard`**.
+Адрес: **`http://<сервер>:8096/dashboard`**.
 
 Первый раз панель попросит API-ключ (`DEALS_API_KEY` из `.env`). Ключ хранится только в
 `localStorage` браузера и уходит в заголовке `X-API-Key`. Чтение и графики доступны без
