@@ -1,43 +1,45 @@
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/🇷🇺%20Русский-16a34a?style=flat-square" alt="Русский"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/🇬🇧%20English-1f2937?style=flat-square" alt="English"></a>
-  <a href="llms.txt"><img src="https://img.shields.io/badge/🤖%20llms.txt-0f172a?style=flat-square" alt="llms.txt"></a>
-  <a href="llms-full.txt"><img src="https://img.shields.io/badge/📄%20llms--full.txt-0f172a?style=flat-square" alt="llms-full.txt"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Русский-16a34a?style=flat-square" alt="Русский"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-1b1b29?style=flat-square" alt="English"></a>
+  <a href="llms.txt"><img src="https://img.shields.io/badge/llms.txt-1b1b29?style=flat-square" alt="llms.txt"></a>
+  <a href="llms-full.txt"><img src="https://img.shields.io/badge/llms--full.txt-1b1b29?style=flat-square" alt="llms-full.txt"></a>
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.png" alt="Deals Tracker — локальный трекер цен" width="100%">
+  <img src="assets/readme-banner.png" alt="Deals Tracker: локальный трекер цен" width="100%">
 </p>
 
-<p align="center"><strong>Локальный трекер цен для Ozon, Wildberries, Яндекс Маркета, Авито, AliExpress и обычных магазинов.</strong></p>
-<p align="center">FastAPI + SQLite на домашнем сервере · Chrome-фетчер на Windows · редактируемая веб-панель · MCP для ИИ-агентов.</p>
+<p align="center"><strong>Локальный трекер цен для Ozon, Wildberries, Яндекс Маркета, Авито, AliExpress и других магазинов.</strong></p>
+<p align="center">FastAPI + SQLite на домашнем сервере, Chrome-фетчер на Windows, веб-панель управления и MCP для ИИ-агентов.</p>
 
 <p align="center">
-  <a href="https://github.com/Faferer/deals-tracker/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Faferer/deals-tracker/ci.yml?branch=main&style=for-the-badge&logo=github&label=CI%20tests" alt="CI Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/Version-1.0.0-16a34a?style=for-the-badge" alt="Version 1.0.0">
-  <img src="https://img.shields.io/badge/Python-3.12-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 20+">
-  <img src="https://img.shields.io/badge/Server-Linux%20%2F%20Docker-0ea5e9?style=for-the-badge&logo=linux&logoColor=white" alt="Linux / Docker">
-  <img src="https://img.shields.io/badge/Fetcher-Windows%2010%20%2F%2011-0078d4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 / 11">
-  <img src="https://img.shields.io/badge/Agent-MCP-f0c674?style=for-the-badge" alt="MCP">
+  <a href="https://github.com/Faferer/deals-tracker/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Faferer/deals-tracker/ci.yml?branch=main&style=for-the-badge&logo=github&label=CI%20tests&labelColor=14141f&color=16a34a" alt="CI Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1b1b29?style=for-the-badge&labelColor=14141f" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Python-3.12-1b1b29?style=for-the-badge&logo=python&logoColor=white&labelColor=14141f" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Node.js-20%2B-1b1b29?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=14141f" alt="Node.js 20+">
+  <img src="https://img.shields.io/badge/MCP-8%20tools-16a34a?style=for-the-badge&labelColor=14141f" alt="MCP">
+  <a href="docs/INSTALL.md"><img src="https://img.shields.io/badge/Установка-гайд-16a34a?style=for-the-badge&labelColor=14141f" alt="Установка"></a>
+  <a href="https://github.com/Faferer/deals-tracker/issues/new/choose"><img src="https://img.shields.io/badge/Issues-open-1b1b29?style=for-the-badge&logo=github&logoColor=white&labelColor=14141f" alt="Issue"></a>
+  <a href="https://boosty.to/faferer"><img src="https://img.shields.io/badge/Boosty-поддержать-1b1b29?style=for-the-badge&logo=boosty&logoColor=white&labelColor=14141f" alt="Boosty"></a>
 </p>
 
-<p align="center">
-  <a href="docs/INSTALL.md"><img src="https://img.shields.io/badge/%E2%9A%99%EF%B8%8F_%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-16a34a?style=for-the-badge" alt="Установка"></a>
-  <a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/%F0%9F%A7%A9_%D0%90%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-0ea5e9?style=for-the-badge" alt="Архитектура"></a>
-  <a href="AGENTS.md"><img src="https://img.shields.io/badge/%F0%9F%A4%96_%D0%94%D0%BB%D1%8F_%D0%98%D0%98-0f172a?style=for-the-badge" alt="Для ИИ"></a>
-  <a href="https://github.com/Faferer/deals-tracker/issues/new/choose"><img src="https://img.shields.io/badge/%F0%9F%90%9B_Issue-334155?style=for-the-badge&logo=github&logoColor=white" alt="Issue"></a>
-  <a href="https://boosty.to/faferer"><img src="https://img.shields.io/badge/Boosty-%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-F15F2C?style=for-the-badge&logo=boosty&logoColor=white" alt="Boosty"></a>
-</p>
-
-> **Deals tracker** — это не парсер всего интернета, а личный список ссылок. Сервер хранит
-> товары и историю цен, Windows-фетчер открывает Chrome с отдельным профилем и снимает
-> видимую цену, а панель и MCP позволяют управлять списком без ручных запросов к API.
+> **Deals tracker** следит за ценами по личному списку ссылок. Сервер на домашней машине хранит товары и историю цен в SQLite, Windows-фетчер открывает отдельный профиль Chrome и снимает видимую цену, а веб-панель и MCP позволяют управлять списком вручную и через агентов.
 
 > [!IMPORTANT]
-> Проект рассчитан на **локальную сеть**. Порт `8096` не должен смотреть в интернет.
-> `config.json` и `.env` содержат API-ключ и в git не попадают.
+> Проект рассчитан на **локальную сеть**. Порт `8096` не должен смотреть в интернет. Файлы `config.json` и `.env` содержат API-ключ и в git не попадают.
+
+## Содержание
+
+- [Скриншоты](#скриншоты)
+- [Возможности](#возможности)
+- [Быстрый старт](#быстрый-старт)
+- [Веб-панель и окно статуса](#веб-панель-и-окно-статуса)
+- [Как идёт проверка и ошибки браузера](#как-идёт-проверка-и-ошибки-браузера)
+- [API и MCP](#api-и-mcp)
+- [Архитектура](#архитектура)
+- [Для ИИ-агентов](#для-ии-агентов)
+- [Тестирование и ограничения](#тестирование-и-ограничения)
+- [Лицензия и поддержка](#лицензия-и-поддержка)
 
 ## Скриншоты
 
@@ -47,152 +49,90 @@
 
 ## Возможности
 
-- **Добавление по ссылке.** Вставил URL карточки — трекер сам определит Ozon, Wildberries,
-  Яндекс Маркет, Авито, AliExpress, DNS, KNS, Citilink или Compday.
-- **Редактирование на сайте.** Название, ссылка, целевая цена, интервал и активность
-  меняются в модальном окне. Очистка цели сохраняется как `null`, а не «0 ₽».
-- **Мягкое удаление.** Товар исчезает из проверок и списка, история цен остаётся.
-  Переключатель «показывать скрытые» возвращает товар.
-- **История и график.** Каждая проверка добавляет точку; `/product/{id}` строит график
-  и таблицу последних измерений.
-- **Внеочередная проверка.** Кнопка «Проверить» на сайте ставит запрос; его забирает
-  задача `DealsRequests` (раз в 5 минут) или окно статуса (сразу).
-- **Честные ошибки.** Если Chrome закрыли во время проверки, прогон завершается как
-  `failed` с `CHROME_CLOSED`, а не пишет выдуманную цену. Закрытие вкладки — `TAB_CLOSED`.
-- **Капча не теряется.** При антиботе Chrome остаётся открыт, окно статуса даёт кнопку
-  «Открыть страницу», после решения капчи — «Проверить».
-- **Уведомления.** ntfy, когда цена опустилась до цели, не чаще раза в сутки на товар.
-- **MCP для ИИ.** Восемь инструментов: статус, список, история, добавление, изменение,
-  удаление, проверка сейчас и ссылки на графики.
-- **Окно статуса.** Скрывается в простое, появляется при работе/ошибке; кнопка «Сайт»
-  открывает дашборд.
+После вставки ссылки трекер сам распознаёт Ozon, Wildberries, Яндекс Маркет, Авито, AliExpress, DNS, KNS, Citilink и Compday. Название, ссылку, целевую цену, интервал проверки (от 15 минут до недели) и активность можно менять в браузере; очистка цели сохраняется как `null`, а не как «0 ₽».
+
+Удаление товара работает мягко: он пропадает из списка и проверок, но история цен остаётся, и его можно вернуть через переключатель скрытых позиций. Для каждого товара на `/product/{id}` строится SVG-график и таблица последних замеров.
+
+Кнопка «Проверить» ставит внеочередную задачу, которую подбирает `DealsRequests` (каждые 5 минут) или окно статуса (сразу). Если во время прогона закрыли Chrome или вкладку, проверка честно фиксируется со статусом `failed` (`CHROME_CLOSED` или `TAB_CLOSED`) без записи фиктивной цены. На антиботе и капче браузер остаётся открытым, а окно статуса даёт кнопку перехода на страницу. Когда цена падает до цели, ntfy отправляет уведомление (не чаще раза в сутки на товар).
 
 ## Быстрый старт
 
 ```powershell
-# 1. Один ручной прогон: Chrome поднимется и закроется сам
+# 1. Один ручной прогон (Chrome откроется и закроется сам)
 cd D:\deals
 powershell -ExecutionPolicy Bypass -File scripts\run-fetcher.ps1
 
-# 2. Окно статуса (без консоли)
+# 2. Окно статуса без консоли
 powershell -NoProfile -WindowStyle Hidden -File ui\status.ps1
 
-# 3. Задачи: 4 часа, retry, запросы с сайта, автозапуск окна
+# 3. Задачи планировщика (проверка каждые 4 ч, retry, запросы с сайта, автозапуск)
 powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1
 ```
 
-Полная установка сервера, Chrome-профиля, планировщика и MCP — в
-**[docs/INSTALL.md](docs/INSTALL.md)**.
+Полная установка Linux-сервера (Docker), Chrome-профиля, планировщика и MCP описана в **[docs/INSTALL.md](docs/INSTALL.md)**.
 
-## Веб-панель
+## Веб-панель и окно статуса
 
-Адрес: **`http://<сервер>:8096/dashboard`**.
-
-Первый раз панель попросит API-ключ (`DEALS_API_KEY` из `.env`). Ключ хранится только в
-`localStorage` браузера и уходит в заголовке `X-API-Key`. Чтение и графики доступны без
-ключа, запись — только с ним.
-
-Что можно делать:
+Панель открывается по адресу **`http://<сервер>:8096/dashboard`**. При первом визите браузер спрашивает `DEALS_API_KEY` из `.env`, сохраняет его в `localStorage` и передаёт в заголовке `X-API-Key`. Чтение списка и графиков открыто в LAN, запись требует ключ. Повторное добавление существующего URL обновляет только переданные поля, сохраняя историю.
 
 | Действие | Где |
 |---|---|
-| Добавить товар | форма «Добавить товар»: ссылка, название, цель, интервал |
-| Изменить товар | «Изменить» → модальное окно |
-| Удалить | «Удалить» → подтверждение, история сохраняется |
-| Вернуть удалённый | «показывать скрытые» → «Вернуть» |
-| Проверить сейчас | «Проверить» у товара |
-| Посмотреть график | клик по названию товара |
+| Добавить товар | Форма «Добавить товар»: ссылка, название, цель, интервал |
+| Изменить товар | Кнопка «Изменить» открывает модальное окно |
+| Удалить или вернуть | «Удалить» в строке, возврат через «показывать скрытые» |
+| Проверить сейчас | «Проверить» напротив нужной позиции |
+| Посмотреть график | Клик по названию товара |
 
-Интервал — от 15 минут до недели (10080 минут). Если вставить URL, который уже есть в
-базе, обновятся переданные поля, а история и остальные настройки сохранятся.
+Окно статуса (`DealsStatus.lnk` в автозапуске) скрыто в простое, само всплывает при работе или ошибке и прячется через 15 секунд после завершения. В нём есть кнопки «Сайт», «Проверить» и «API», при капче появляется «Открыть страницу», а при закрытии браузера окно краснеет и сообщает `БРАУЗЕР ЗАКРЫТ`.
 
-## Окно статуса
+## Как идёт проверка и ошибки браузера
 
-- Стартует скрытым и не мешает.
-- Появляется само, когда фетчер работает или упал с ошибкой.
-- Через 15 секунд после возврата в простой прячется.
-- Кнопка **«Сайт»** открывает дашборд, **«Проверить»** запускает `DealsFetcher`,
-  **«API»** — Swagger.
-- При капче показывает кнопку **«Открыть страницу»** и остаётся на экране.
-- При закрытии браузера краснеет и пишет **«БРАУЗЕР ЗАКРЫТ»**.
-- Автозапуск — ярлык `DealsStatus.lnk` в Startup, без консоли.
+1. Планировщик `DealsFetcher` запускает `scripts/run-fetcher.ps1`.
+2. Скрипт проверяет CDP на `127.0.0.1:9222`; если Chrome не запущен, поднимает его с профилем `real-deals`.
+3. `fetcher/fetch.js` забирает `/api/due`, открывает страницы, считывает видимую цену через селекторы `fetcher/sources.js` и отправляет точки в `/api/prices`.
+4. После чистого прогона браузер закрывается; при ошибке или капче остаётся открыт.
 
-## Как идёт проверка
+Берётся видимая цена на экране с учётом авторизованного профиля или карты (например, с Ozon Банком), без доставки и кэшбэка.
 
-1. `DealsFetcher` запускает `scripts/run-fetcher.ps1`.
-2. Скрипт проверяет CDP на `127.0.0.1:9222`; если Chrome нет — поднимает его с профилем
-   `real-deals` и ждёт порт.
-3. `fetcher/fetch.js` берёт `/api/due`, открывает каждый товар, ждёт загрузку, извлекает
-   видимую цену из `fetcher/sources.js` и пишет точку в `/api/prices`.
-4. После чистого прогона Chrome закрывается. После ошибки остаётся открыт для капчи.
-5. Следующая проверка товара — по его `check_interval_minutes`.
-
-Цена берётся видимая, с учётом аккаунта/карты: для Avito это может быть цена с оплатой
-через Авито, для Ozon — с Ozon Банком. Доставка, таможня и кэшбэк не входят.
-
-## Ошибки браузера
-
-| Код | Что случилось | Что делать |
+| Код | Причина | Что делать |
 |---|---|---|
-| `CHROME_CLOSED` | Chrome закрыли во время проверки | нажать «Проверить» — Chrome поднимется заново |
-| `TAB_CLOSED` | закрыта только вкладка проверки | нажать «Проверить» |
-| `ANTIBOT` | капча или блок площадки | «Открыть страницу» → пройти капчу → «Проверить» |
-| `PRICE_NOT_FOUND` | вёрстка изменилась | `node fetcher/diag.js "<url>"` и обновить селектор |
-| `401 invalid api key` | ключ в `config.json` не совпадает с `.env` | выровнять и перезапустить API |
+| `CHROME_CLOSED` | Chrome закрыли во время проверки | Нажать «Проверить» для перезапуска |
+| `TAB_CLOSED` | Закрыли вкладку проверки | Нажать «Проверить» |
+| `ANTIBOT` | Капча или блокировка площадки | «Открыть страницу», пройти капчу и нажать «Проверить» |
+| `PRICE_NOT_FOUND` | Изменилась вёрстка магазина | Запустить `node fetcher/diag.js "<url>"` и поправить селектор |
+| `401 invalid api key` | Ключ в `config.json` расходится с `.env` | Выровнять ключи и перезапустить API |
 
-Прогон при `CHROME_CLOSED` и `TAB_CLOSED` всегда закрывается в журнале как `failed`, а
-следующие товары не проверяются.
+## API и MCP
 
-## API
-
-Запись требует `X-API-Key` или cookie `deals_key`. Swagger — `/docs`.
+Запись требует `X-API-Key` или cookie `deals_key`. Интерактивный Swagger доступен по `/docs`.
 
 | Метод | Путь | Назначение |
 |---|---|---|
-| GET | `/healthz` | здоровье |
-| GET | `/api/status` | агент, последний прогон, следующая проверка |
-| GET | `/api/products?include_inactive=1` | список, включая скрытые |
-| GET | `/api/products/{id}` | один товар |
-| POST | `/api/products` | добавить или обновить по URL |
-| PATCH | `/api/products/{id}` | имя, URL, цель, интервал, активность |
-| DELETE | `/api/products/{id}` | мягко удалить |
-| POST | `/api/products/{id}/check-now` | запросить проверку товара |
-| POST | `/api/check-request` | запросить проверку вне очереди |
-| POST | `/api/check-request/ack` | подтвердить, что запрос забран |
-| GET | `/api/due?limit=10` | что пора проверять (для фетчера) |
-| POST | `/api/prices` | записать цену |
-| GET | `/api/history/{id}?days=90` | история |
-| POST | `/api/agent/status` | статус фетчера |
-| POST | `/api/runs/start` | журнал прогонов |
-| POST | `/api/runs/{id}/finish` | завершить прогон |
-| GET | `/dashboard` | панель управления |
-| GET | `/product/{id}` | график и таблица истории |
+| GET | `/healthz` | Проверка доступности |
+| GET | `/api/status` | Состояние агента, последний прогон, следующая проверка |
+| GET | `/api/products?include_inactive=1` | Список товаров, включая скрытые |
+| GET | `/api/products/{id}` | Карточка одного товара |
+| POST | `/api/products` | Добавить или обновить по URL |
+| PATCH | `/api/products/{id}` | Изменить имя, URL, цель (`null` сбрасывает), интервал, активность |
+| DELETE | `/api/products/{id}` | Мягкое удаление |
+| POST | `/api/products/{id}/check-now` | Поставить товар в очередь проверки |
+| POST | `/api/check-request` | Запросить внеочередную проверку |
+| POST | `/api/check-request/ack` | Подтвердить, что запрос забран фетчером |
+| GET | `/api/due?limit=10` | Список товаров к проверке |
+| POST | `/api/prices` | Записать измеренную цену |
+| GET | `/api/history/{id}?days=90` | История цен |
+| POST | `/api/agent/status` | Обновить статус фетчера |
+| POST | `/api/runs/start` | Открыть запись в журнале прогонов |
+| POST | `/api/runs/{id}/finish` | Завершить прогон |
+| GET | `/dashboard` | Веб-панель |
+| GET | `/product/{id}` | График и таблица истории |
 
-`PATCH` умеет очистить цель: `{"target_price": null}`. URL должен быть уникальным,
-иначе API вернёт `409`.
-
-## MCP для ИИ
+Для MCP-сервера (`deals_status`, `deals_list`, `deals_history`, `deals_add`, `deals_update`, `deals_delete`, `deals_check_now`, `deals_graph`):
 
 ```powershell
 cmdc mcp add --scope user --env DEALS_CONFIG=D:\deals\config.json `
   deals -- node D:\deals\mcp\server.js
 ```
-
-Затем `/mcp` в сессии. Сервер отдаёт инструменты:
-
-| Инструмент | Что делает |
-|---|---|
-| `deals_status` | статус агента, последний прогон, ошибки, капча |
-| `deals_list` | список товаров; `include_inactive` показывает скрытые |
-| `deals_history` | история цены товара |
-| `deals_add` | добавить/обновить товар по URL |
-| `deals_update` | изменить имя, URL, цель, интервал, активность |
-| `deals_delete` | мягко удалить товар |
-| `deals_check_now` | запустить `DealsFetcher` |
-| `deals_graph` | ссылки на дашборд и график |
-
-Правило в `AGENTS.md` заставляет агента сначала смотреть трекер, а не отвечать ценой по
-памяти.
 
 ## Архитектура
 
@@ -210,8 +150,6 @@ Linux  deals-api (FastAPI)  →  SQLite /data/deals.db
         └─ MCP deals       инструменты для ИИ
 ```
 
-Подробнее — [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
 ```text
 api/          FastAPI + SQLite + HTML-панель и график
 fetcher/      Playwright-фетчер, селекторы площадок, диагностика
@@ -223,22 +161,17 @@ docs/         установка и архитектура
 assets/       баннер, иконка, скриншоты
 ```
 
+Подробные схемы потоков и модель данных описаны в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Для ИИ-агентов
 
-Репозиторий подготовлен так, чтобы другой ассистент мог продолжить работу, а не писать
-трекер с нуля:
+- **[AGENTS.md](AGENTS.md)**: инварианты, карта файлов, правила расширения и запреты.
+- **[llms.txt](llms.txt)**: компактная карта проекта.
+- **[llms-full.txt](llms-full.txt)**: полный технический справочник (API, схема БД, фетчер, ошибки, MCP, тесты).
 
-- **[AGENTS.md](AGENTS.md)** — инварианты, карта файлов, правила расширения и запреты.
-- **[llms.txt](llms.txt)** — краткая карта проекта для быстрого чтения.
-- **[llms-full.txt](llms-full.txt)** — полный технический справочник: API, схема БД,
-  фетчер, ошибки, MCP, тесты, сценарии расширения.
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — диаграммы потоков и модель данных.
+Коротко: не менять стек, не вызывать `browser.close()` после `connectOverCDP`, не коммитить секреты, новые площадки добавлять в `fetcher/sources.js`, новые операции проводить по цепочке API, панель, MCP и документация.
 
-Коротко: не менять стек, не вызывать `browser.close()` после CDP, не коммитить секреты,
-новые площадки добавлять в `fetcher/sources.js`, новые операции проводить через
-API → панель → MCP → документацию.
-
-## Тестирование
+## Тестирование и ограничения
 
 ```powershell
 uv venv --python 3.12 .venv
@@ -251,30 +184,12 @@ node --check mcp\server.js
 node --test tests\sources.test.mjs
 ```
 
-CI на GitHub Actions дополнительно проверяет синтаксис PowerShell, UTF-8 BOM и
-синтаксис встроенного JS панели.
+CI на GitHub Actions дополнительно проверяет синтаксис PowerShell, наличие UTF-8 BOM в `.ps1` и синтаксис встроенного JS веб-панели.
 
-## Ограничения
+Ограничения и хранение данных: Windows должен быть включён (Chrome поднимается сам), порт `8096` остаётся только в LAN, БД по умолчанию лежит на сервере по пути `/mnt/backups/deals/deals.db` с ежедневным бэкапом через `server/backup.sh` (хранение 14 дней), логи фетчера пишутся в `logs/`.
 
-- Windows должен быть включён. Chrome держать открытым не нужно: скрипт поднимает его сам.
-- Ozon/Яндекс Маркет иногда показывают капчу; фетчер останавливается на антиботе.
-- Порт 8096 — только LAN, наружу не публикуется.
-- Селекторы площадок живут недолго — это нормальная точка расширения.
-- `config.json` и `.env` не коммитятся: в них API-ключ.
+## Лицензия и поддержка
 
-## Данные и бэкапы
+Лицензия **MIT** (см. [LICENSE](LICENSE)). Правила участия в [CONTRIBUTING.md](CONTRIBUTING.md), безопасность в [SECURITY.md](SECURITY.md), история изменений в [CHANGELOG.md](CHANGELOG.md).
 
-- БД по умолчанию `/mnt/backups/deals/deals.db` на сервере (volume в `docker-compose.yml`).
-- Бэкап: `server/backup.sh`, cron `15 3 * * *`, хранит 14 дней.
-- Конфиг фетчера: `config.json` на Windows.
-- Логи: `logs/fetcher-YYYY-MM-DD.log`, `logs/retry.log`, `logs/requests.log`.
-
-## Участие и безопасность
-
-- [CONTRIBUTING.md](CONTRIBUTING.md) — как присылать площадки, поля и исправления.
-- [SECURITY.md](SECURITY.md) — модель безопасности и приватное сообщение об уязвимостях.
-- [CHANGELOG.md](CHANGELOG.md) — история версий.
-
-## Лицензия
-
-MIT. См. [LICENSE](LICENSE).
+Сообщить об ошибке: [GitHub Issues](https://github.com/Faferer/deals-tracker/issues). Поддержать: [Boosty](https://boosty.to/faferer).

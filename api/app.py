@@ -502,60 +502,60 @@ def run_finish(run_id: int, body: RunFinishIn) -> dict[str, Any]:
 STYLE = """
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #0d1117; color: #e6edf3;
+body { margin: 0; background: #0b0b14; color: #e9e9f2;
        font-family: "Segoe UI", system-ui, sans-serif; }
 main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
-a { color: #58a6ff; text-decoration: none; }
+a { color: #34d399; text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1 { font-size: 24px; margin: 0 0 6px; }
 h2 { font-size: 18px; margin: 0 0 10px; }
-.muted { color: #8b949e; font-size: 13px; }
-.card { background: #161b22; border: 1px solid #30363d;
+.muted { color: #8a8aa0; font-size: 13px; }
+.card { background: #14141f; border: 1px solid #292938;
         border-radius: 12px; padding: 16px; margin: 16px 0; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #21262d;
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #292938;
          vertical-align: top; }
-th { color: #8b949e; font-weight: 500; white-space: nowrap; }
+th { color: #8a8aa0; font-weight: 500; white-space: nowrap; }
 .big { font-size: 26px; font-weight: 600; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px;
-         background: #21262d; color: #c9d1d9; font-size: 12px; }
+         background: #1b1b29; color: #e9e9f2; font-size: 12px; }
 .badge.warn { background: #3a2a12; color: #f0c674; }
-.badge.ok { background: #1f3a2a; color: #7ee787; }
+.badge.ok { background: #123326; color: #34d399; }
 .grid { display: flex; gap: 24px; flex-wrap: wrap; }
 .grid > div { min-width: 160px; }
 .topline, .row-between { display: flex; align-items: center; justify-content: space-between;
                          gap: 16px; flex-wrap: wrap; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 button, .btn { display: inline-flex; align-items: center; justify-content: center;
-       background: #21262d; color: #e6edf3; border: 1px solid #30363d;
+       background: #1b1b29; color: #e9e9f2; border: 1px solid #292938;
        border-radius: 7px; padding: 7px 11px; font: inherit; font-size: 13px;
        cursor: pointer; white-space: nowrap; }
-button:hover { border-color: #58a6ff; }
-button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; font-weight: 600; }
+button:hover { border-color: #34d399; }
+button.primary { background: #34d399; border-color: #34d399; color: #0b0b14; font-weight: 600; }
 button.danger { background: #3a1417; border-color: #5c1f24; color: #ff7b72; }
 button.small { padding: 4px 8px; font-size: 12px; }
 button:disabled { opacity: .5; cursor: default; }
-input, select { background: #0d1117; color: #e6edf3; border: 1px solid #30363d;
+input, select { background: #0b0b14; color: #e9e9f2; border: 1px solid #292938;
                 border-radius: 7px; padding: 8px 10px; font: inherit; font-size: 14px;
                 width: 100%; }
-input:focus, select:focus { outline: none; border-color: #58a6ff; }
-label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #8b949e; }
+input:focus, select:focus { outline: none; border-color: #34d399; }
+label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #8a8aa0; }
 .grid-form { display: grid; grid-template-columns: minmax(260px, 2fr) minmax(170px, 1fr)
              minmax(120px, .6fr) minmax(140px, .7fr) auto; gap: 12px; align-items: end; }
 .grid-form button { height: 38px; }
-.check { flex-direction: row; align-items: center; gap: 8px; color: #c9d1d9;
+.check { flex-direction: row; align-items: center; gap: 8px; color: #e9e9f2;
          font-size: 13px; white-space: nowrap; }
-.check input { width: auto; }
+.check input { width: auto; accent-color: #34d399; }
 .status-card { display: flex; gap: 14px; align-items: flex-start; }
-.dot { width: 11px; height: 11px; border-radius: 50%; background: #8b949e;
+.dot { width: 11px; height: 11px; border-radius: 50%; background: #8a8aa0;
        margin-top: 6px; flex: 0 0 auto; }
 .dot.working { background: #d29922; }
 .dot.error { background: #f85149; }
-.dot.idle { background: #3fb950; }
+.dot.idle { background: #34d399; }
 .status-card.error { border-color: #5c1f24; background: #1c1215; }
 .status-card.working { border-color: #5c4318; }
 .table-wrap { overflow-x: auto; }
-.sub { color: #8b949e; font-size: 11px; margin-top: 3px; }
+.sub { color: #8a8aa0; font-size: 11px; margin-top: 3px; }
 .actions-cell { white-space: nowrap; }
 .actions-cell button { margin: 1px 2px 1px 0; }
 .hidden { display: none !important; }
@@ -566,12 +566,12 @@ label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color:
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .toast-wrap { position: fixed; right: 18px; bottom: 18px; display: flex;
               flex-direction: column; gap: 8px; z-index: 60; max-width: 360px; }
-.toast { background: #161b22; border: 1px solid #30363d; border-left: 4px solid #58a6ff;
+.toast { background: #14141f; border: 1px solid #292938; border-left: 4px solid #34d399;
          border-radius: 8px; padding: 11px 14px; font-size: 13px;
          box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 .toast.error { border-left-color: #f85149; }
-.toast.ok { border-left-color: #3fb950; }
-.empty { text-align: center; color: #8b949e; padding: 24px 8px; }
+.toast.ok { border-left-color: #34d399; }
+.empty { text-align: center; color: #8a8aa0; padding: 24px 8px; }
 @media (max-width: 900px) {
   .grid-form { grid-template-columns: 1fr 1fr; }
   .grid-form button { width: 100%; }
@@ -593,7 +593,7 @@ def render_page(title: str, body: str) -> HTMLResponse:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M14 40l10-10 8 6 18-18' fill='none' stroke='%233fb950' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%2358a6ff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b14'/%3E%3Cpath d='M14 42l11-11 8 6 17-19' fill='none' stroke='%2334d399' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4.5' fill='%2334d399'/%3E%3C/svg%3E">
 <title>{escape(title)}</title>
 <style>{STYLE}</style>
 </head>
@@ -1081,35 +1081,35 @@ def product_page(product_id: int) -> HTMLResponse:
 
     values = [row["price"] for row in prices]
     if len(values) >= 2:
-        width, height, pad = 900, 320, 48
-        plot_w, plot_h = width - 2 * pad, height - 2 * pad
+        width, height, pad_x, pad_y = 900, 320, 68, 36
+        plot_w, plot_h = width - pad_x - 24, height - 2 * pad_y
         low, high = min(values), max(values)
         if low == high:
             high = low + 1
         coords = []
         for index, row in enumerate(prices):
-            x = pad + plot_w * index / (len(prices) - 1)
-            y = height - pad - (row["price"] - low) / (high - low) * plot_h
+            x = pad_x + plot_w * index / (len(prices) - 1)
+            y = height - pad_y - (row["price"] - low) / (high - low) * plot_h
             coords.append((x, y))
         points = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
 
         grid = []
         for step in range(5):
-            y = pad + plot_h * step / 4
+            y = pad_y + plot_h * step / 4
             value = high - (high - low) * step / 4
             grid.append(
-                f'<line x1="{pad}" y1="{y:.1f}" x2="{width - pad}" y2="{y:.1f}" stroke="#21262d"/>'
+                f'<line x1="{pad_x}" y1="{y:.1f}" x2="{width - 24}" y2="{y:.1f}" stroke="#292938"/>'
             )
             grid.append(
-                f'<text x="8" y="{y + 4:.1f}" fill="#8b949e" font-size="11">{fmt_price(value)}</text>'
+                f'<text x="8" y="{y + 4:.1f}" fill="#8a8aa0" font-size="11">{fmt_price(value)}</text>'
             )
         circles = "".join(
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="#58a6ff"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#34d399"/>'
             for x, y in coords
         )
         graph = f"""<svg viewBox="0 0 {width} {height}" width="100%" role="img">
 {''.join(grid)}
-<polyline points="{points}" fill="none" stroke="#58a6ff" stroke-width="2"/>
+<polyline points="{points}" fill="none" stroke="#34d399" stroke-width="2.5"/>
 {circles}
 </svg>"""
     else:
