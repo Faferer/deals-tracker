@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Deals Tracker — локальный трекер цен" width="100%">
+  <img src="assets/readme-banner.png" alt="Deals Tracker — локальный трекер цен" width="100%">
 </p>
 
 <p align="center"><strong>Локальный трекер цен для Ozon, Wildberries, Яндекс Маркета, Авито, AliExpress и обычных магазинов.</strong></p>

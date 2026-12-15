@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Deals Tracker — local price tracker" width="100%">
+  <img src="assets/readme-banner.png" alt="Deals Tracker — local price tracker" width="100%">
 </p>
 
 <p align="center"><strong>Local price tracker for Ozon, Wildberries, Yandex Market, Avito, AliExpress and regular stores.</strong></p>
