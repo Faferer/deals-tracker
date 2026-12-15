@@ -33,7 +33,7 @@ Linux  deals-api (FastAPI)  →  SQLite /data/deals.db
 # 1. Код
 sudo mkdir -p /opt/services
 cd /opt/services
-git clone <URL-репозитория> deals
+git clone https://github.com/Faferer/deals-tracker.git deals
 cd deals
 
 # 2. Ключ и окружение
@@ -112,7 +112,7 @@ sudo systemctl enable --now deals-api
 ```powershell
 # 1. Код
 cd D:\
-git clone <URL-репозитория> deals
+git clone https://github.com/Faferer/deals-tracker.git deals
 cd D:\deals
 
 # 2. Конфиг
@@ -204,6 +204,10 @@ powershell -ExecutionPolicy Bypass -File scripts\run-if-requested.ps1
 powershell -NoProfile -WindowStyle Hidden -File ui\status.ps1
 ```
 
+В окне статуса кнопка **«Сайт»** открывает дашборд `http://<сервер>:8096/dashboard`,
+кнопка **«Проверить»** запускает `DealsFetcher`, а **«API»** — Swagger. Кнопка «Сайт»
+есть и в состоянии ожидания («ожидаю следующую проверку»), и при работе/ошибке.
+
 Если `install-task.ps1` выдаёт «Access denied», запусти PowerShell от администратора.
 Задачи регистрируются для текущего пользователя и не требуют отдельного сервиса.
 
@@ -263,6 +267,7 @@ cmdc mcp get deals
 - [ ] На `/product/{id}` появилась хотя бы одна точка.
 - [ ] `cmdc mcp list` показывает `deals`.
 - [ ] Окно статуса скрывается в простое и появляется при работе/ошибке.
+- [ ] Кнопка «Сайт» в окне статуса открывает дашборд.
 
 ## Обновление
 
@@ -319,3 +324,15 @@ docker compose down
 
 **Дашборд снова просит ключ.** Ключ хранится в localStorage конкретного браузера и
 профиля. Это ожидаемо; просто введи его ещё раз.
+
+## Разработка и тесты
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+node --test tests\sources.test.mjs
+```
+
+Подробности для контрибьюторов — в `CONTRIBUTING.md`, правила для ИИ — в `AGENTS.md`,
+полный технический справочник — в `docs/ARCHITECTURE.md` и `llms-full.txt`.

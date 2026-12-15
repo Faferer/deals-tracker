@@ -161,7 +161,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Deals Tracker API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Deals Tracker API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -593,6 +593,7 @@ def render_page(title: str, body: str) -> HTMLResponse:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M14 40l10-10 8 6 18-18' fill='none' stroke='%233fb950' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%2358a6ff'/%3E%3C/svg%3E">
 <title>{escape(title)}</title>
 <style>{STYLE}</style>
 </head>

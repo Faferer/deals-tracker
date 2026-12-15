@@ -84,9 +84,9 @@ $script:lastCheckRequest = $null
 
     <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right"
                 Margin="0,10,0,0">
-      <Button x:Name="GraphBtn" Content="График" Width="62" Height="24"
-              Margin="0,0,6,0" Background="#21262d" Foreground="#e6edf3"
-              BorderBrush="#30363d"/>
+      <Button x:Name="SiteBtn" Content="Сайт" Width="58" Height="24"
+              Margin="0,0,6,0" Background="#1f6feb" Foreground="#ffffff"
+              BorderBrush="#1f6feb"/>
       <Button x:Name="CheckBtn" Content="Проверить" Width="78" Height="24"
               Margin="0,0,6,0" Background="#1f3a2a" Foreground="#7ee787"
               BorderBrush="#2d5a3d"/>
@@ -277,7 +277,7 @@ $timer.Start()
 $window.Add_Closed({ $app.Shutdown() })
 $window.FindName("CloseBtn").Add_Click({ $window.Close() })
 $window.FindName("OpenBtn").Add_Click({ Start-Process "$ApiBase/docs" })
-$window.FindName("GraphBtn").Add_Click({ Start-Process "$ApiBase/dashboard" })
+$window.FindName("SiteBtn").Add_Click({ Start-Process "$ApiBase/dashboard" })
 $window.FindName("CheckBtn").Add_Click({
     Start-Process "schtasks.exe" -ArgumentList "/run", "/tn", "DealsFetcher" -WindowStyle Hidden
 })

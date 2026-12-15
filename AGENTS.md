@@ -7,7 +7,8 @@
 
 1. `README.md` — что уже умеет проект и как устроен.
 2. `docs/INSTALL.md` — установка, конфиги, типовые ошибки.
-3. Этот файл — инварианты и точки расширения.
+3. `docs/ARCHITECTURE.md` — компоненты, потоки, схема БД.
+4. Этот файл — инварианты и точки расширения.
 
 Если задача не помещается в существующую архитектуру, сначала объясни почему, предложи
 минимальный дифф и только потом меняй код.
@@ -18,7 +19,7 @@
 Здесь уже есть рабочая схема:
 
 - Python 3.12 + FastAPI + stdlib `sqlite3`, без ORM.
-- Одна HTML-страница панели, встроенный CSS/JS без сборки, Node и фронтенд-фреймворков.
+- Одна HTML-страница панели, встроенный CSS/JS без сборки и фронтенд-фреймворков.
 - Playwright-core подключается к настоящему Chrome по CDP.
 - PowerShell 5.1 на Windows, никаких внешних модулей.
 - MCP-сервер на Node stdio.
@@ -38,7 +39,10 @@
 | `scripts/retry-if-error.ps1` | повтор после ошибки, не дольше 2 часов |
 | `scripts/install-task.ps1` | задачи `DealsFetcher`, `DealsRetry`, `DealsRequests`, ярлык окна |
 | `scripts/common.ps1` | поиск Chrome, профиль, чтение `config.json` |
-| `ui/status.ps1` | окно статуса, кнопки «Проверить», «Открыть страницу», «График» |
+| `ui/status.ps1` | окно статуса, кнопки «Сайт», «Проверить», «Открыть страницу», «API» |
+| `tests/test_api.py` | pytest: жизненный цикл товара, цены, алерты, статусы |
+| `tests/sources.test.mjs` | node:test: извлечение цены с мок-DOM |
+| `llms.txt`, `llms-full.txt` | карта и полный справочник для ИИ; держать в синхроне с API |
 
 ## Данные и семантика
 
@@ -70,7 +74,7 @@
 6. **Панель без сборки.** HTML/CSS/JS живут в `api/app.py`. Не добавляй npm, React, CDN.
    Ключ в браузере — только `localStorage`, наружу не отправляй.
 7. **Совместимость PowerShell 5.1.** Без тернарного оператора, `&&`, `??`, `?.` и
-   модулей, которых нет в Windows по умолчанию.
+   модулей, которых нет в Windows по умолчанию. Все `.ps1` — UTF-8 с BOM (проверяет CI).
 8. **Никаких подписей ИИ в git.** Не добавляй `Co-authored-by`, `Generated-by` и подобные
    трейлеры. Автор — владелец репозитория.
 
@@ -102,31 +106,27 @@ API → панель → MCP → документация. Не добавляй
 ## Проверки перед сдачей
 
 ```powershell
-# Python: синтаксис
-.\.venv\Scripts\python.exe -m py_compile api\app.py
+# Python: синтаксис и тесты
+.\.venv\Scripts\python.exe -m pytest -q
 
-# JS: синтаксис
+# JS: синтаксис и тесты селекторов
 node --check fetcher\fetch.js
 node --check fetcher\sources.js
 node --check mcp\server.js
+node --test tests\sources.test.mjs
 
-# PowerShell: разбор без выполнения
+# PowerShell: разбор без выполнения (и BOM для CI)
 $files = @('scripts\common.ps1','scripts\run-fetcher.ps1','scripts\run-if-requested.ps1',
            'scripts\retry-if-error.ps1','scripts\install-task.ps1','ui\status.ps1')
 foreach ($f in $files) {
     $errs = $null
-    [System.Management.Automation.PSParser]::Tokenize((Get-Content $f -Raw), [ref]$errs) | Out-Null
+    [System.Management.Automation.Language.Parser]::ParseFile(
+        (Resolve-Path $f), [ref]$null, [ref]$errs) | Out-Null
     if ($errs.Count) { "$f FAIL"; $errs } else { "$f OK" }
 }
 ```
 
-Функциональная проверка API без реального сервера:
-
-```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .venv\Scripts\python.exe -r api\requirements.txt
-# подними uvicorn на временной БД и прогони CRUD через /docs или TestClient
-```
+Зависимости для тестов: `pip install -r requirements-dev.txt`. Подробнее — `CONTRIBUTING.md`.
 
 Перед коммитом вручную проверь: добавление, редактирование интервала, очистку цели,
 удаление, восстановление, `check-now`, `/dashboard`, `/product/{id}`.

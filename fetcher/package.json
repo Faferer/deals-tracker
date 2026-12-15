@@ -1,7 +1,10 @@
 {
   "name": "deals-fetcher",
+  "version": "1.0.0",
   "private": true,
+  "description": "Windows Chrome fetcher for the local Deals price tracker",
   "type": "module",
+  "license": "MIT",
   "dependencies": {
     "playwright-core": "^1.55.0"
   }

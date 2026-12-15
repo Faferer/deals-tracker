@@ -1,0 +1,76 @@
+# Deals Tracker
+
+> Local price tracker for Ozon, Wildberries, Yandex Market, Avito, AliExpress and regular
+> stores. FastAPI + SQLite on a LAN server, a Windows Chrome fetcher over CDP, an editable
+> web dashboard, and an MCP server for AI agents. Extend this project instead of rewriting it.
+
+- Repository: https://github.com/Faferer/deals-tracker
+- Full AI reference: https://github.com/Faferer/deals-tracker/blob/main/llms-full.txt
+- Agent rules: https://github.com/Faferer/deals-tracker/blob/main/AGENTS.md
+- Architecture: https://github.com/Faferer/deals-tracker/blob/main/docs/ARCHITECTURE.md
+- Installation (RU): https://github.com/Faferer/deals-tracker/blob/main/docs/INSTALL.md
+- English overview: https://github.com/Faferer/deals-tracker/blob/main/README.en.md
+- Author: Faferer | License: MIT | Version: 1.0.0
+- Platform: Linux server (Docker or Python 3.12) + Windows 10/11 fetcher (Chrome, Node 20+,
+  PowerShell 5.1)
+
+## Core Capabilities
+
+- **Web dashboard** `/dashboard`: add a product by URL, edit name/URL/target/interval,
+  soft-delete, show hidden, restore, and request an immediate check. The API key is asked
+  once and stored in the browser's `localStorage`.
+- **Price history** `/product/{id}`: SVG chart and recent points per product URL.
+- **Windows fetcher**: Playwright-core connects to the user's Chrome via CDP
+  (`127.0.0.1:9222`), reads the visible price, posts it to the API. Chrome starts on demand
+  and closes after a clean run.
+- **Browser-close safety**: `CHROME_CLOSED` and `TAB_CLOSED` end the run as `failed`, keep
+  the run log consistent, and show a red label in the status window instead of guessing a
+  price.
+- **Scheduling**: `DealsFetcher` every 4 hours, `DealsRetry` every 30 minutes on error
+  (max 2 hours), `DealsRequests` every 5 minutes for dashboard "Check now" requests.
+- **MCP tools**: `deals_status`, `deals_list`, `deals_history`, `deals_add`, `deals_update`,
+  `deals_delete`, `deals_check_now`, `deals_graph`.
+- **Notifications**: ntfy when `price <= target_price`, at most once per product per day.
+- **Tests**: pytest API suite, Node tests for price extraction, PowerShell syntax/BOM check,
+  GitHub Actions CI.
+
+## Repository Map
+
+- `api/app.py` — FastAPI app, SQLite schema bootstrap, REST API, HTML dashboard, SVG chart.
+- `api/schema.sql` — `products`, `prices`, `runs`, `agent_status`, `alerts`.
+- `fetcher/fetch.js` — one fetch run: due list → Chrome CDP → price → API, error states.
+- `fetcher/sources.js` — marketplace detection and selector-based price extraction.
+- `fetcher/diag.js` — diagnostic helper for one URL (`node fetcher/diag.js "<url>"`).
+- `mcp/server.js` — stdio MCP server exposing tracker operations to AI agents.
+- `scripts/common.ps1` — config, Chrome discovery, profile path, close Chrome by profile.
+- `scripts/run-fetcher.ps1`, `retry-if-error.ps1`, `run-if-requested.ps1`,
+  `install-task.ps1` — Windows runner and scheduled tasks.
+- `ui/status.ps1` — WPF status window with Site / Check / API / Close buttons.
+- `tests/` — API tests (`pytest`) and source extraction tests (`node --test`).
+- `docs/INSTALL.md`, `docs/ARCHITECTURE.md` — setup and architecture.
+
+## API Summary
+
+Writes require `X-API-Key` or cookie `deals_key` (`DEALS_API_KEY` in `.env`).
+
+- `GET /healthz`, `GET /docs`, `GET /api/status`
+- `GET /api/products?include_inactive=1`, `GET /api/products/{id}`
+- `POST /api/products` — add or update by URL
+- `PATCH /api/products/{id}` — name, url, target_price (null clears), interval, active
+- `DELETE /api/products/{id}` — soft delete (`active=0`)
+- `POST /api/products/{id}/check-now`, `POST /api/check-request`,
+  `POST /api/check-request/ack`
+- `GET /api/due?limit=10`, `POST /api/prices`, `GET /api/history/{id}?days=90`
+- `POST /api/agent/status`, `POST /api/runs/start`, `POST /api/runs/{id}/finish`
+- HTML: `GET /dashboard`, `GET /product/{id}`
+
+## Rules for AI Agents
+
+1. Read `AGENTS.md` before editing. This is a working project; extend it, do not rewrite it.
+2. Do not commit `config.json`, `.env`, `logs/`, `data/`, `.venv/`, `node_modules/`.
+3. Never call `browser.close()` after `connectOverCDP` — it closes the user's Chrome.
+4. Keep the stack: Python 3.12 + FastAPI + stdlib sqlite3, vanilla JS in `app.py`,
+   PowerShell 5.1 (UTF-8 BOM), Node stdio MCP.
+5. Add an operation across all layers: API → dashboard → MCP → docs.
+6. New marketplaces go into `fetcher/sources.js`, not into a new fetcher.
+7. Do not add AI co-author trailers to commits.

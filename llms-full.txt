@@ -1,0 +1,300 @@
+# Deals Tracker — Full Technical & AI Reference
+
+Repository: `https://github.com/Faferer/deals-tracker`
+License: MIT
+Version: `1.0.0`
+Runtime: Linux server (Docker or Python 3.12) + Windows 10/11 fetcher (Chrome, Node 20+,
+PowerShell 5.1)
+Languages: Russian UI, English/Russian docs
+
+## What this project is
+
+A local price tracker for Ozon, Wildberries, Yandex Market, Avito, AliExpress and regular
+online stores. It has four parts:
+
+1. **FastAPI + SQLite** stores products, price history, runs, alerts and agent status.
+2. **Web dashboard** at `/dashboard` lets a human add/edit/delete products, change check
+   intervals and request immediate checks without writing API calls by hand.
+3. **Windows Chrome fetcher** connects to a dedicated Chrome profile over CDP, extracts the
+   visible price and posts a point to the API. Chrome starts on demand and closes after a
+   clean run; on captcha it stays open so the user can solve it.
+4. **MCP server** exposes tracker operations to AI agents so they can query prices and
+   manage products instead of guessing or rewriting the tracker.
+
+The project is intentionally dependency-light: no ORM, no frontend build, no framework in
+PowerShell. New marketplaces are selectors, new fields are a column + Pydantic + UI + MCP.
+
+## Repository layout
+
+```text
+api/
+  app.py          FastAPI, REST API, schema init, dashboard HTML/CSS/JS, SVG chart
+  schema.sql      products, prices, runs, agent_status, alerts
+  Dockerfile
+  requirements.txt
+fetcher/
+  fetch.js        run loop, CDP connection, browser-close handling, status reporting
+  sources.js      detectSource + extractPrice selectors and fallbacks
+  diag.js         diagnostic helper for one URL
+mcp/
+  server.js       stdio MCP server, 8 tools
+scripts/
+  common.ps1      config, Chrome discovery, profile path, close Chrome by profile
+  run-fetcher.ps1 start Chrome if needed, run node, close Chrome after clean run
+  retry-if-error.ps1 retry after error every 30 min while error is younger than 2 h
+  run-if-requested.ps1 execute a check requested from the dashboard
+  install-task.ps1 register DealsFetcher, DealsRetry, DealsRequests and startup shortcut
+ui/
+  status.ps1      WPF status window (Site / Check / API / Close)
+  start-status.cmd
+tests/
+  test_api.py     pytest API lifecycle tests
+  sources.test.mjs node:test price extraction tests with mocked document
+docs/
+  INSTALL.md      detailed installation and setup
+  ARCHITECTURE.md components, schema, flows, extension points
+```
+
+## Core data model
+
+SQLite file at `DEALS_DB` (default `/data/deals.db` in Docker).
+
+- `products`: `id`, `name`, `url UNIQUE`, `source`, `target_price` (nullable),
+  `active` (1/0), `check_interval_minutes` (15…10080), `last_checked_at`, `created_at`.
+- `prices`: `id`, `product_id`, `price`, `currency`, `seller`, `url`, `captured_at`, `raw`.
+- `runs`: `id`, `started_at`, `finished_at`, `status` (`running`/`finished`/`failed`),
+  `checked`, `errors`, `current_product`, `message`.
+- `agent_status`: single row `id=1` with `state` (`idle`/`working`/`error`),
+  `current_product`, `message`, `action_url`, `check_requested_at`, `last_seen`.
+- `alerts`: `product_id`, `price`, `kind`, `sent_at`.
+
+Semantics:
+
+- All timestamps are UTC strings `YYYY-MM-DD HH:mm:ss`.
+- `DELETE /api/products/{id}` is soft delete (`active=0`). History stays and
+  `PATCH {"active": true}` restores the product.
+- `target_price = null` means no target. `PATCH {"target_price": null}` clears it.
+- `check_requested_at` is the handshake for an out-of-schedule check requested by the web
+  dashboard. `DealsRequests` or the status window runs `DealsFetcher` and calls
+  `POST /api/check-request/ack`.
+- `POST /api/products` with an existing URL updates the record and preserves existing name
+  and interval when those fields are omitted.
+
+## REST API
+
+Base URL: `http://<server>:8096`. Interactive docs: `/docs`.
+
+Write endpoints require `X-API-Key: <DEALS_API_KEY>` or cookie `deals_key`.
+Read endpoints are intentionally open on LAN.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/healthz` | `{ok, products, prices, time}` |
+| GET | `/api/status` | agent state, last run, counts, next due |
+| GET | `/api/products?include_inactive=1` | list with `last_price`, `last_price_at`, `min_90d` |
+| GET | `/api/products/{id}` | one product |
+| POST | `/api/products` | `{url, name?, source?, target_price?, check_interval_minutes?}` |
+| PATCH | `/api/products/{id}` | any of `url`, `name`, `target_price`, `check_interval_minutes`, `active` |
+| DELETE | `/api/products/{id}` | soft delete |
+| POST | `/api/products/{id}/check-now` | reset last check, set `check_requested_at` |
+| POST | `/api/check-request` | request a check of due products |
+| POST | `/api/check-request/ack` | clear `check_requested_at` |
+| GET | `/api/due?limit=10` | due products for the fetcher |
+| POST | `/api/prices` | `{product_id, price, currency?, seller?, url?, captured_at?, raw?}` |
+| GET | `/api/history/{id}?days=90` | price points ascending |
+| POST | `/api/agent/status` | `{state, current_product?, message?, action_url?}` |
+| POST | `/api/runs/start` | creates a run, returns `run_id` |
+| POST | `/api/runs/{id}/finish` | `{checked, errors, status, message?}` |
+| GET | `/dashboard` | HTML management panel |
+| GET | `/product/{id}` | HTML chart page |
+
+Validation: interval 15…10080 minutes, `price > 0`, `url` must be `http(s)`, URL uniqueness
+returns 409, target price 0…100 000 000.
+
+## Dashboard
+
+`GET /dashboard` is self-contained HTML/CSS/JS generated by `api/app.py`.
+
+- API key modal stores the key in `localStorage` under `deals_api_key`; every write sends
+  `X-API-Key`.
+- Add form: URL, optional name, optional target, interval (default 240 min).
+- Table actions: Check, Edit (modal with name/URL/target/interval/active), Delete (soft).
+- Hidden products appear with "показывать скрытые" and can be restored.
+- Status card polls `/api/status` every 10 seconds and shows `CHROME_CLOSED` as
+  "БРАУЗЕР ЗАКРЫТ".
+- All errors appear in toasts; no silent failures.
+
+When changing the dashboard, keep it build-free: CSS in `STYLE`, HTML in `DASHBOARD_BODY`,
+JS in `DASHBOARD_JS`. CI extracts `DASHBOARD_JS` and runs `node --check`.
+
+## Fetcher
+
+`fetcher/fetch.js`:
+
+1. `GET /api/due?limit=config.limit`.
+2. `POST /api/runs/start`.
+3. `chromium.connectOverCDP(config.cdpUrl)`.
+4. Register `browser.on("disconnected")`, `context.on("close")`, `page.on("close")`.
+5. For each due product: open URL, wait 6 s, `extractPrice`, optional scroll retry, check
+   antibot text, `POST /api/prices`.
+6. Delay between products (`delayMinMs`…`delayMaxMs`).
+7. Always finish the run and post final `agent_status`.
+
+Error states:
+
+- `CHROME_CLOSED` — Chrome exited during the run. Run ends as `failed`, remaining products
+  are skipped, `action_url` is null.
+- `TAB_CLOSED` — only the working tab was closed; Chrome stays alive.
+- `ANTIBOT` — captcha/block page. Run stops, `action_url` is shown for the "Open page" button.
+- `PRICE_NOT_FOUND` — selectors did not find a price; other products continue.
+- Connection failure to CDP is reported as `CHROME_CLOSED` with a hint to run
+  `scripts\run-fetcher.ps1`.
+
+Never call `browser.close()` after `connectOverCDP`: it closes the user's Chrome.
+
+`fetcher/sources.js` extraction order:
+
+1. Marketplace-specific visible price selectors (`sourceSelectors`). Ozon also checks the
+   «С банками» text first.
+2. Meta tags `product:price:amount`, `itemprop=price`, `og:price:amount`.
+3. JSON-LD `offers` (price / lowPrice / highPrice, seller).
+4. Generic selectors `[itemprop="price"]`, `[class*="price"]`.
+5. Body text regex `цена|стоимость … ₽`.
+
+Minimum accepted price is 100. `detectSource` covers ozon, wildberries, yandex, avito,
+aliexpress, dns, kns, citilink, compday.
+
+To diagnose a page: `node fetcher/diag.js "<url>"` prints title, URL, text, selector
+matches and saves `diag-<timestamp>.png`.
+
+## Windows scheduler and status window
+
+`scripts/install-task.ps1` creates:
+
+- `DealsFetcher` — every 4 hours, runs `scripts/run-fetcher.ps1`.
+- `DealsRetry` — every 30 minutes, `scripts/retry-if-error.ps1`; only acts when
+  `agent.state == error`, products are due, and the error is younger than 2 hours.
+- `DealsRequests` — every 5 minutes, `scripts/run-if-requested.ps1`; runs the fetcher when
+  `check_requested_at` is set and younger than 60 minutes.
+- Startup shortcut `DealsStatus.lnk` launching `ui/status.ps1` hidden.
+
+`ui/status.ps1`:
+
+- polls `/api/status` every 2 seconds;
+- shows state, current product/error, last run, next check, counts, Chrome memory;
+- appears on working/error, hides 15 seconds after returning to idle;
+- buttons: **Сайт** (opens `/dashboard`), **Проверить** (`schtasks /run DealsFetcher`),
+  **API** (`/docs`), **Закрыть**;
+- on UI-driven check request, starts `DealsFetcher` and acknowledges the request;
+- error labels: `CHROME_CLOSED` → «БРАУЗЕР ЗАКРЫТ», `TAB_CLOSED` → «ВКЛАДКА ЗАКРЫТА».
+
+PowerShell scripts must be UTF-8 with BOM and compatible with PowerShell 5.1. `common.ps1`
+resolves Chrome from `config.json` (`chromeExe`) or standard install paths, and the profile
+from `chromeProfile` or `%USERPROFILE%\.agent-browser\profiles\real-deals`.
+
+## Configuration
+
+Server `.env`:
+
+- `DEALS_API_KEY` — required for writes; generate with
+  `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+- `NTFY_URL` — optional ntfy topic/URL.
+- `DEALS_DB` — set in `docker-compose.yml` to `/data/deals.db`.
+
+Windows `config.json` (copy from `config.example.json`):
+
+```json
+{
+  "apiUrl": "http://192.168.0.52:8096",
+  "apiKey": "change-me",
+  "cdpUrl": "http://127.0.0.1:9222",
+  "limit": 10,
+  "delayMinMs": 3000,
+  "delayMaxMs": 8000,
+  "chromeExe": "",
+  "chromeProfile": ""
+}
+```
+
+Never commit `config.json` or `.env`.
+
+## MCP
+
+Add to Command Code:
+
+```powershell
+cmdc mcp add --scope user --env DEALS_CONFIG=D:\deals\config.json `
+  deals -- node D:\deals\mcp\server.js
+```
+
+Generic client JSON:
+
+```json
+{
+  "mcpServers": {
+    "deals": {
+      "command": "node",
+      "args": ["D:/deals/mcp/server.js"],
+      "env": { "DEALS_CONFIG": "D:/deals/config.json" }
+    }
+  }
+}
+```
+
+Tools: `deals_status`, `deals_list` (optional `include_inactive`), `deals_history`,
+`deals_add`, `deals_update`, `deals_delete`, `deals_check_now`, `deals_graph`.
+
+## Tests and CI
+
+Local:
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+node --check fetcher\fetch.js
+node --check fetcher\sources.js
+node --check mcp\server.js
+node --test tests\sources.test.mjs
+```
+
+PowerShell parse + BOM check is described in `CONTRIBUTING.md`. CI runs the same on
+`windows-latest` and extracts dashboard JS for `node --check`.
+
+## Extension playbook
+
+### New marketplace or broken selector
+
+1. `node fetcher/diag.js "<url>"`.
+2. Add branch in `fetcher/sources.js` (`detectSource` + `sourceSelectors`).
+3. Add domain to `detect_source` in `api/app.py` if needed.
+4. Add a unit test in `tests/sources.test.mjs` with a mocked element.
+5. Verify a real run and confirm a point appears in `/product/{id}`.
+
+### New product field
+
+1. Add column to `api/schema.sql`.
+2. Add idempotent `ALTER TABLE` migration in `init_db()` in `api/app.py`.
+3. Add to `ProductIn` / `ProductPatch` and use `model_fields_set` for nullable updates.
+4. Add input to dashboard, update MCP if useful, update README/llms-full.
+
+### New operation
+
+API endpoint → dashboard action → MCP tool → docs. Keep layers consistent.
+
+## Common problems
+
+- `401 invalid api key` — `config.json` key differs from `.env`.
+- `nothing due` — no product reached its interval; use Check now.
+- `PRICE_NOT_FOUND` — layout changed; update selectors, do not rewrite the fetcher.
+- `CHROME_CLOSED` — someone closed Chrome mid-run; press Check to restart it.
+- MCP not visible — run `npm install` in `mcp/`, check `DEALS_CONFIG`, restart the session
+  and check `/mcp`.
+
+## Hard rules
+
+- Do not rewrite the project in another stack.
+- Do not commit secrets or local data.
+- Do not call `browser.close()` on the user's Chrome.
+- Do not add `Co-authored-by`/`Generated-by` AI trailers to commits.
+- Write comments only where logic is non-obvious.

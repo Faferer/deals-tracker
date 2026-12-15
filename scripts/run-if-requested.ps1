@@ -1,4 +1,4 @@
-# Runs the fetcher only when the web dashboard requested an out-of-schedule check.
+﻿# Runs the fetcher only when the web dashboard requested an out-of-schedule check.
 # Registered by install-task.ps1 as the DealsRequests task (every 5 minutes).
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot

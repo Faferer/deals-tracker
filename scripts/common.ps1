@@ -1,4 +1,4 @@
-function Get-DealsConfig {
+﻿function Get-DealsConfig {
     param([Parameter(Mandatory = $true)][string]$ProjectRoot)
 
     $ConfigPath = Join-Path $ProjectRoot "config.json"
