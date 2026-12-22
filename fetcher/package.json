@@ -6,6 +6,6 @@
   "type": "module",
   "license": "MIT",
   "dependencies": {
-    "playwright-core": "^1.55.0"
+    "playwright-core": "^1.66.1"
   }
 }
